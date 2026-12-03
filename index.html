@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameAudio Studio — Interactive Game Music Selector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div>
+        <h1>GameAudio Studio</h1>
+        <p class="subtitle">Adaptive Game Music Selector &amp; Procedural Web Synthesizer</p>
+      </div>
+      <div class="transport-controls">
+        <button id="playBtn" class="btn btn-primary">▶ Play Soundtrack</button>
+        <button id="stopBtn" class="btn btn-danger" disabled>■ Stop</button>
+      </div>
+    </header>
+
+    <!-- Step 1: Select Game State / Genre -->
+    <section class="panel">
+      <h2>1. Select Game Scene / Mood</h2>
+      <div class="scene-grid" id="sceneGrid">
+        <button class="scene-card active" data-scene="exploration">
+          <span class="badge">RPG / Open World</span>
+          <h3>Mystic Exploration</h3>
+          <p>D Dorian • 95 BPM • Calm atmospheric arpeggios</p>
+        </button>
+
+        <button class="scene-card" data-scene="combat">
+          <span class="badge">Sci-Fi / Action</span>
+          <h3>Neon Cyber Combat</h3>
+          <p>A Minor • 132 BPM • Driving synthwave bass &amp; pulse</p>
+        </button>
+
+        <button class="scene-card" data-scene="boss">
+          <span class="badge">Action / Dark Fantasy</span>
+          <h3>Final Boss Arena</h3>
+          <p>E Phrygian • 150 BPM • Aggressive low-end tension</p>
+        </button>
+
+        <button class="scene-card" data-scene="victory">
+          <span class="badge">Stage Clear</span>
+          <h3>Victory Fanfare</h3>
+          <p>C Lydian • 118 BPM • Uplifting heroic intervals</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Adaptive Stem Mixing & Real-Time Parameters -->
+    <section class="controls-grid">
+      <div class="panel">
+        <h2>2. Adaptive Stem Layers (Vertical Mixing)</h2>
+        <p class="hint">Games add or mute instrument layers dynamically as danger increases.</p>
+        <div class="stem-list">
+          <label class="stem-toggle">
+            <input type="checkbox" id="stemBass" checked />
+            <span>Sub-Bass &amp; Foundation Groove</span>
+          </label>
+          <label class="stem-toggle">
+            <input type="checkbox" id="stemLead" checked />
+            <span>Melodic Arpeggio / Lead Synth</span>
+          </label>
+          <label class="stem-toggle">
+            <input type="checkbox" id="stemDrums" checked />
+            <span>Percussion &amp; Rhythm Pulse</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>3. Real-Time DSP Parameters</h2>
+        <div class="slider-group">
+          <label for="bpmSlider">Tempo: <strong id="bpmValue">95</strong> BPM</label>
+          <input type="range" id="bpmSlider" min="70" max="175" value="95" />
+        </div>
+        <div class="slider-group">
+          <label for="filterSlider">Low-Pass Cutoff (Underwater / Muffle FX): <strong id="filterValue">3200</strong> Hz</label>
+          <input type="range" id="filterSlider" min="250" max="8000" value="3200" />
+        </div>
+        <div class="slider-group">
+          <label for="volumeSlider">Master Volume: <strong id="volumeValue">75</strong>%</label>
+          <input type="range" id="volumeSlider" min="0" max="100" value="75" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Live Frequency Visualizer & Game Engine JSON Export -->
+    <section class="controls-grid">
+      <div class="panel">
+        <h2>4. Live Audio Spectrum (Canvas API)</h2>
+        <canvas id="visualizer" width="500" height="150"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>5. Game Engine Integration Config</h2>
+        <pre id="jsonPreview" class="code-box"></pre>
+        <button id="exportBtn" class="btn btn-secondary">⬇ Download game-audio-config.json</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
